@@ -1,0 +1,97 @@
+// Generated for: spectre
+// Generated on: Dec 10 13:24:58 2026
+// Design library name: design
+// Design cell name: BGR
+// Design view name: schematic
+simulator lang=spectre
+global 0
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_v1p7_spe.lib" section=tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_v1p7_spe.lib" section=bjt_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_v1p7_spe.lib" section=res_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_v1p7_spe.lib" section=mim_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_v1p7_res_spe.ckt"
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_spe.lib" section=tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_spe.lib" section=res_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_spe.lib" section=mim_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/rf018_m6_res_spe.lib" section=res_tt
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_diff_ind_spe.ckt"
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_spri_ind_spe.ckt"
+include "/home/IC/Tech/smic_018mmrf-OA/SMIC_018_MMRF/smic18mmrf/../models/spectre/ms018_rf_v1p5_var_spe.ckt"
+
+// Library name: design
+// Cell name: OP
+// View name: schematic
+subckt OP GND VDD vin\+ vin\- vout
+    NM6 (vout net022 GND GND) n18 w=(24u) l=1u as=11.52p ad=11.52p \
+        ps=48.96u pd=48.96u nrd=11.25m nrs=11.25m m=(1)*(1)
+    NM5 (net022 net013 GND GND) n18 w=(24u) l=1u as=11.52p ad=11.52p \
+        ps=48.96u pd=48.96u nrd=11.25m nrs=11.25m m=(1)*(1)
+    NM4 (net013 net013 GND GND) n18 w=(24u) l=1u as=11.52p ad=11.52p \
+        ps=48.96u pd=48.96u nrd=11.25m nrs=11.25m m=(1)*(1)
+    NM3 (net14 net6 net13 GND) n18 w=(20u) l=1u as=9.6p ad=9.6p ps=40.96u \
+        pd=40.96u nrd=13.5m nrs=13.5m m=(1)*(1)
+    NM2 (net6 net6 GND GND) n18 w=(5u) l=1u as=2.4p ad=2.4p ps=10.96u \
+        pd=10.96u nrd=54m nrs=54m m=(1)*(1)
+    NM1 (net5 net7 net14 GND) n18 w=(5u) l=1u as=2.4p ad=2.4p ps=10.96u \
+        pd=10.96u nrd=54m nrs=54m m=(1)*(1)
+    NM0 (net7 net7 net6 GND) n18 w=(5u) l=1u as=2.4p ad=2.4p ps=10.96u \
+        pd=10.96u nrd=54m nrs=54m m=(1)*(1)
+    PM5 (vout net5 VDD VDD) p18 w=(14u) l=1u as=21.84p ad=21.84p ps=87.12u \
+        pd=87.12u nrd=3.85714m nrs=3.85714m m=(1)*(5)
+    PM4 (net020 net5 VDD VDD) p18 w=(14u) l=1u as=43.68p ad=37.8p \
+        ps=174.24u pd=145.4u nrd=1.92857m nrs=1.92857m m=(1)*(10)
+    PM3 (net022 vin\+ net020 VDD) p18 w=(72u) l=1u as=34.56p ad=34.56p \
+        ps=144.96u pd=144.96u nrd=3.75m nrs=3.75m m=(1)*(1)
+    PM2 (net013 vin\- net020 VDD) p18 w=(72u) l=1u as=34.56p ad=34.56p \
+        ps=144.96u pd=144.96u nrd=3.75m nrs=3.75m m=(1)*(1)
+    PM1 (net5 net5 VDD VDD) p18 w=(14u) l=1u as=6.72p ad=6.72p ps=28.96u \
+        pd=28.96u nrd=19.2857m nrs=19.2857m m=(1)*(1)
+    PM0 (net7 net5 VDD VDD) p18 w=(14u) l=1u as=6.72p ad=6.72p ps=28.96u \
+        pd=28.96u nrd=19.2857m nrs=19.2857m m=(1)*(1)
+    R0 (net13 GND) resistor r=6.5K
+    C0 (net022 vout) capacitor c=100.0f
+ends OP
+// End of subcircuit definition.
+
+// Library name: design
+// Cell name: BGR
+// View name: schematic
+I3 (0 net016 net030 net014 net018) OP
+I0 (0 net4 net12 net2 net19) OP
+PM5 (Vref2 net018 net016 net016) p18 w=(100u) l=1u as=96p ad=54p \
+        ps=401.92u pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+PM4 (net030 net018 net016 net016) p18 w=(100u) l=1u as=96p ad=54p \
+        ps=401.92u pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+PM3 (net014 net018 net016 net016) p18 w=(100u) l=1u as=96p ad=54p \
+        ps=401.92u pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+PM2 (Vref1 net19 net4 net4) p18 w=(100u) l=1u as=96p ad=54p ps=401.92u \
+        pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+PM1 (net12 net19 net4 net4) p18 w=(100u) l=1u as=96p ad=54p ps=401.92u \
+        pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+PM0 (net2 net19 net4 net4) p18 w=(100u) l=1u as=96p ad=54p ps=401.92u \
+        pd=201.08u nrd=1.35m nrs=1.35m m=(1)*(2)
+Q3 (0 0 net035) pnp18a4 m=35 region=fwd
+Q2 (0 0 net014) pnp18a4 m=1 region=fwd
+Q1 (0 0 net18) pnp18a4 m=35 region=fwd
+Q0 (0 0 net2) pnp18a4 m=1 region=fwd
+R7 (Vref2 0) resistor r=69.68K
+R6 (net030 0) resistor r=81.3K
+R5 (net030 net035) resistor r=15.549kOhms
+R4 (net014 0) resistor r=81.3K
+R3 (Vref1 0) resistor r=60.7K
+R2 (net12 0) resistor r=81.3K
+R1 (net12 net18) resistor r=15.212K
+R0 (net2 0) resistor r=81.3K
+V1 (net016 0) vsource dc=1.8 type=dc
+V0 (net4 0) vsource dc=1.8 type=dc
+simulatorOptions options psfversion="1.1.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub
